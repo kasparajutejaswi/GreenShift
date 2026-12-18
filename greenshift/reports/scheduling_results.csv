@@ -1,0 +1,22 @@
+task,strategy,kg_co2,saving_vs_default_%,share_of_max_saving_%,days
+EV charging overnight (11 kWh/h),Perfect foresight,6036.574877330593,4.790686526369336,100.0,331
+EV charging overnight (11 kWh/h),Forecast: Ridge regression,6055.270768412044,4.495813524573679,93.8448696199889,331
+EV charging overnight (11 kWh/h),Forecast: Gradient boosting,6056.480360157636,4.476735752489107,93.44664335367902,331
+EV charging overnight (11 kWh/h),Forecast: Seasonal mean (7 days),6176.780092808344,2.5793593114633104,53.84112062573421,331
+EV charging overnight (11 kWh/h),"Forecast: Naive (same hour, 2 days ago)",6210.59890890849,2.0459663976310796,42.707164962046335,331
+EV charging overnight (11 kWh/h),Cheapest price (dynamic tariff),6231.49384866814,1.716409834511145,35.828055646378125,331
+EV charging overnight (11 kWh/h),Default,6340.319719879603,0.0,0.0,331
+Industrial batch process (1 MW),Perfect foresight,308691.44189965294,36.953443214203524,100.00000000000001,331
+Industrial batch process (1 MW),Forecast: Gradient boosting,310365.67477006756,36.611501056404556,99.07466766813346,331
+Industrial batch process (1 MW),Forecast: Ridge regression,311154.9405458071,36.45030290577547,98.63844809937856,331
+Industrial batch process (1 MW),Cheapest price (dynamic tariff),313319.4604339907,36.00822545392077,97.44213886970228,331
+Industrial batch process (1 MW),Forecast: Seasonal mean (7 days),314765.46058945905,35.7128971145506,96.64294855431469,331
+Industrial batch process (1 MW),"Forecast: Naive (same hour, 2 days ago)",318584.31642171775,34.932941215534996,94.53230383172543,331
+Industrial batch process (1 MW),Default,489624.584810311,0.0,0.0,331
+"Any-time flexible job (e.g. data-centre batch, 100 kW)",Perfect foresight,22449.822973730126,16.321431955405544,100.0,331
+"Any-time flexible job (e.g. data-centre batch, 100 kW)",Forecast: Ridge regression,22645.290272184102,15.592855001666813,95.53607210611547,331
+"Any-time flexible job (e.g. data-centre batch, 100 kW)",Forecast: Gradient boosting,22651.503564461786,15.569695825701483,95.39417784078015,331
+"Any-time flexible job (e.g. data-centre batch, 100 kW)",Forecast: Seasonal mean (7 days),23272.620412290864,13.254569845620143,81.20960147268404,331
+"Any-time flexible job (e.g. data-centre batch, 100 kW)",Cheapest price (dynamic tariff),23649.47338088083,11.849903233689023,72.60333079882993,331
+"Any-time flexible job (e.g. data-centre batch, 100 kW)","Forecast: Naive (same hour, 2 days ago)",23823.05296902036,11.202909651856213,68.63925715871939,331
+"Any-time flexible job (e.g. data-centre batch, 100 kW)",Default,26828.64142914831,0.0,0.0,331

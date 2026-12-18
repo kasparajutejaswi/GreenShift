@@ -1,0 +1,102 @@
+# GreenShift: central configuration. Paths, data sources and parameters live here, not in src/.
+seed: 42
+
+paths:
+  raw_dir: data/raw
+  processed_dir: data/processed
+  models_dir: models
+  figures_dir: reports/figures
+  results_dir: reports
+
+smard:
+  base_url: https://www.smard.de/app/chart_data
+  region: DE
+  resolution: hour
+  start: "2021-01-01"
+  end: "2026-12-01"            # exclusive; last complete month
+  request_pause_s: 0.05        # be polite to the public API
+  workers: 8                   # parallel downloads
+  # SMARD filter ids -> column names
+  generation:                  # actual net generation, MWh per hour
+    1223: lignite
+    4069: hard_coal
+    4071: natural_gas
+    1224: nuclear
+    1227: other_conventional
+    4066: biomass
+    1226: hydro
+    4067: wind_onshore
+    1225: wind_offshore
+    4068: solar
+    1228: other_renewable
+    4070: pumped_storage
+  actual_other:
+    410: load                  # grid load (Netzlast), MWh
+  day_ahead:                   # published the day before delivery: usable as features
+    123: fc_wind_onshore
+    3791: fc_wind_offshore
+    125: fc_solar
+    715: fc_other
+    122: fc_generation_total
+    411: fc_load
+    4169: price_eur_mwh        # day-ahead auction price DE-LU, EUR/MWh
+
+# Life-cycle emission factors in gCO2eq per kWh of electricity.
+# IPCC AR5 WGIII Annex III median values (Schlomer et al., 2014) where available.
+# Lignite, other_conventional and other_renewable are project assumptions (see report, section 4).
+emission_factors:
+  lignite: 1100
+  hard_coal: 820
+  natural_gas: 490
+  nuclear: 12
+  other_conventional: 700
+  biomass: 230
+  hydro: 24
+  wind_onshore: 11
+  wind_offshore: 12
+  solar: 41
+  other_renewable: 50
+  pumped_storage: 0            # emissions already counted when the water was pumped
+
+forecast:
+  issue_hour: 18               # forecasts are made at 18:00 the day before: TSO day-ahead wind/solar forecasts
+                               # are due by 18:00 D-1 (EU Reg. 543/2013) and the auction result is out at ~12:45
+  train_end: "2025-01-01"      # walk-forward validation starts here
+  test_start: "2026-01-01"     # held-back final test period (never used for any decision)
+  refit: MS                    # walk-forward: refit at the start of every month
+
+models:
+  ridge:
+    alpha: 1.0
+  gbm:
+    max_iter: 400
+    learning_rate: 0.05
+    max_leaf_nodes: 31
+    min_samples_leaf: 40
+    l2_regularization: 1.0
+
+scheduling:
+  # Flexible loads that must run once per day for `duration` consecutive hours
+  # somewhere inside [earliest, latest_end). `default_start` is what happens without GreenShift.
+  tasks:
+    ev_overnight:
+      label: EV charging overnight (11 kWh/h)
+      duration: 4
+      earliest: 0
+      latest_end: 8
+      default_start: 0
+      power_kw: 11
+    industrial_batch:
+      label: Industrial batch process (1 MW)
+      duration: 4
+      earliest: 6
+      latest_end: 22
+      default_start: 6
+      power_kw: 1000
+    flexible_day:
+      label: Any-time flexible job (e.g. data-centre batch, 100 kW)
+      duration: 3
+      earliest: 0
+      latest_end: 24
+      default_start: 9
+      power_kw: 100

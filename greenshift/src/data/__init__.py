@@ -1,0 +1,1 @@
+"""SMARD data ingestion."""

@@ -1,0 +1,3 @@
+model,train_MAE,validation_MAE_static
+Ridge regression,32.58377923764616,34.728757489956685
+Gradient boosting,13.871377467218984,29.359788425004297

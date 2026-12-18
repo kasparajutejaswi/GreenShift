@@ -1,0 +1,25 @@
+digraph G {
+  rankdir=TB; bgcolor="white"; nodesep=0.3; ranksep=0.45;
+  node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=10, fillcolor="#eef6f5", color="#2a9d8f"];
+  edge [color="#555555", fontname="Helvetica", fontsize=8];
+  api [label="SMARD API\n(20 hourly series,\nweekly JSON chunks)", fillcolor="#fdf3d7", color="#e9c46a"];
+  fetch [label="1 Fetch\nparallel, retry,\ncache raw/"];
+  val [label="2 Validate\ncolumns, coverage,\nno negatives"];
+  stop [label="STOP\npipeline", shape=octagon, fillcolor="#fbe0d9", color="#e76f51"];
+  clean [label="3 Clean\nnuclear=0 after 15.4.23\ninterpolate gaps <=3 h"];
+  ci [label="4 Target\ncarbon intensity =\nsum(gen x EF) / sum(gen)"];
+  feat [label="5 Features\nknown at 18:00 D-1:\nday-ahead fc, price,\nhistory, calendar"];
+  wf [label="6 Walk-forward 2025\nablation + model choice\n(monthly refit)"];
+  test [label="7 Held-back test 2026\nMAE, RMSE, rank corr.\nerror analysis"];
+  sched [label="8 Scheduler\nlowest-CO2 window\nscored on actuals"];
+  out [label="Outputs\nreports/, figures,\nmodels/gbm_final.pkl", fillcolor="#e8e4f3", color="#7b5ea7"];
+  app [label="CLI + Streamlit\ndashboard", fillcolor="#e8e4f3", color="#7b5ea7"];
+  {rank=same; api; fetch; val; clean; ci;}
+  {rank=same; app; out; sched; test; wf; feat;}
+  {rank=max; stop;}
+  api -> fetch -> val -> clean -> ci;
+  ci -> feat;
+  feat -> wf -> test -> sched -> out -> app [constraint=false];
+  app -> out -> sched -> test -> wf -> feat [style=invis];
+  val -> stop [label="fails", style=dashed, color="#e76f51"];
+}

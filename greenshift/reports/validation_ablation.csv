@@ -1,0 +1,4 @@
+stage,model,features,MAE,RMSE,MAPE_%,daily_rank_corr,n_hours
+validation_ablation,Gradient boosting,calendar + history,93.12001271083996,115.16728425945234,31.031725826428204,0.6467583772660059,8760
+validation_ablation,Gradient boosting,calendar + history + day_ahead_gen,29.15132770610348,36.70053848868253,9.799850146781024,0.9275229010765749,8760
+validation_ablation,Gradient boosting,calendar + history + day_ahead_gen + price,28.260831492612752,35.35139292048704,9.785092252649324,0.9287575105061704,8760

@@ -1,0 +1,48 @@
+1/6 data
+    51,411 usable hours, 2021-01-18 to 2026-11-30
+2/6 validation 2025: feature ablation (gradient boosting)
+                                  features    MAE  daily_rank_corr
+                        calendar + history 93.120            0.647
+        calendar + history + day_ahead_gen 29.151            0.928
+calendar + history + day_ahead_gen + price 28.261            0.929
+    chosen feature set: calendar + history + day_ahead_gen + price
+3/6 validation 2025: model comparison and overfitting check
+                        model     MAE    RMSE  daily_rank_corr
+Naive (same hour, 2 days ago) 111.992 145.597            0.585
+       Seasonal mean (7 days) 103.433 128.921            0.670
+             Ridge regression  34.654  43.206            0.928
+            Gradient boosting  28.261  35.351            0.929
+            model  train_MAE  validation_MAE_static
+ Ridge regression      32.58                  34.73
+Gradient boosting      13.87                  29.36
+4/6 held-back test period
+                        model     MAE    RMSE  MAPE_%  daily_rank_corr
+Naive (same hour, 2 days ago) 104.807 137.766  34.155            0.658
+       Seasonal mean (7 days)  97.737 126.254  33.550            0.699
+             Ridge regression  34.894  45.056  13.150            0.939
+            Gradient boosting  24.442  31.000   8.372            0.941
+5/6 carbon-aware scheduling on the test period
+                                                  task                                strategy   kg_co2  saving_vs_default_%  share_of_max_saving_%  days
+                      EV charging overnight (11 kWh/h)                       Perfect foresight   6036.6                  4.8                  100.0   331
+                      EV charging overnight (11 kWh/h)              Forecast: Ridge regression   6055.3                  4.5                   93.8   331
+                      EV charging overnight (11 kWh/h)             Forecast: Gradient boosting   6056.5                  4.5                   93.4   331
+                      EV charging overnight (11 kWh/h)        Forecast: Seasonal mean (7 days)   6176.8                  2.6                   53.8   331
+                      EV charging overnight (11 kWh/h) Forecast: Naive (same hour, 2 days ago)   6210.6                  2.0                   42.7   331
+                      EV charging overnight (11 kWh/h)         Cheapest price (dynamic tariff)   6231.5                  1.7                   35.8   331
+                      EV charging overnight (11 kWh/h)                                 Default   6340.3                  0.0                    0.0   331
+                       Industrial batch process (1 MW)                       Perfect foresight 308691.4                 37.0                  100.0   331
+                       Industrial batch process (1 MW)             Forecast: Gradient boosting 310365.7                 36.6                   99.1   331
+                       Industrial batch process (1 MW)              Forecast: Ridge regression 311154.9                 36.5                   98.6   331
+                       Industrial batch process (1 MW)         Cheapest price (dynamic tariff) 313319.5                 36.0                   97.4   331
+                       Industrial batch process (1 MW)        Forecast: Seasonal mean (7 days) 314765.5                 35.7                   96.6   331
+                       Industrial batch process (1 MW) Forecast: Naive (same hour, 2 days ago) 318584.3                 34.9                   94.5   331
+                       Industrial batch process (1 MW)                                 Default 489624.6                  0.0                    0.0   331
+Any-time flexible job (e.g. data-centre batch, 100 kW)                       Perfect foresight  22449.8                 16.3                  100.0   331
+Any-time flexible job (e.g. data-centre batch, 100 kW)              Forecast: Ridge regression  22645.3                 15.6                   95.5   331
+Any-time flexible job (e.g. data-centre batch, 100 kW)             Forecast: Gradient boosting  22651.5                 15.6                   95.4   331
+Any-time flexible job (e.g. data-centre batch, 100 kW)        Forecast: Seasonal mean (7 days)  23272.6                 13.3                   81.2   331
+Any-time flexible job (e.g. data-centre batch, 100 kW)         Cheapest price (dynamic tariff)  23649.5                 11.8                   72.6   331
+Any-time flexible job (e.g. data-centre batch, 100 kW) Forecast: Naive (same hour, 2 days ago)  23823.1                 11.2                   68.6   331
+Any-time flexible job (e.g. data-centre batch, 100 kW)                                 Default  26828.6                  0.0                    0.0   331
+6/6 final model, importance, figures
+done: results in reports/, figures in reports/figures/

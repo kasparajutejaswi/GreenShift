@@ -1,0 +1,18 @@
+digraph A {
+  rankdir=TB; compound=true; fontname="Helvetica"; nodesep=0.3; ranksep=0.4;
+  node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=10, fillcolor="white", color="#2a9d8f"];
+  subgraph cluster_src { label="Data source layer"; style="rounded,dashed"; color="#e9c46a"; fontsize=11;
+    smard [label="SMARD REST endpoints\n(Bundesnetzagentur)\nactual generation, load,\nday-ahead forecasts, price"]; }
+  subgraph cluster_data { label="Data layer  (data/)"; style="rounded,dashed"; color="#888888"; fontsize=11;
+    raw [label="data/raw/smard/<id>/<week>.json\nimmutable cache"]; proc [label="data/processed/\nsmard_hourly.csv (research)\nsmard_live.csv (live)"]; }
+  subgraph cluster_core { label="Processing & ML layer  (src/)"; style="rounded,dashed"; color="#2a9d8f"; fontsize=11;
+    ing [label="data/ingest.py"]; fe [label="features/build_features.py"]; md [label="models/forecasters.py\nmodels/validation.py"];
+    ev [label="evaluation/metrics.py"]; sc [label="scheduling/scheduler.py"]; pl [label="pipeline.py\n(orchestration, experiment log)"]; }
+  subgraph cluster_art { label="Artefact layer"; style="rounded,dashed"; color="#7b5ea7"; fontsize=11;
+    mod [label="models/gbm_final.pkl"]; rep [label="reports/*.csv, experiments.jsonl\nreports/figures/*.png"]; }
+  subgraph cluster_app { label="Application layer"; style="rounded,dashed"; color="#e76f51"; fontsize=11;
+    cli [label="src/recommend.py\n(CLI: tomorrow's best window)"]; dash [label="app/dashboard.py\n(Streamlit)"]; }
+  cfg [label="config.yaml\npaths, filter ids, emission factors,\nsplit dates, hyper-parameters, tasks", shape=note, fillcolor="#fdf3d7", color="#e9c46a"];
+  smard -> raw [label=" HTTPS/JSON", fontsize=8]; raw -> ing -> proc; proc -> fe -> md -> ev; md -> sc; pl -> ing [style=dotted]; pl -> mod; pl -> rep;
+  mod -> cli; rep -> dash; smard -> cli [style=dashed, label=" live refresh", fontsize=8]; cfg -> pl [style=dotted];
+}
